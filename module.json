@@ -18,10 +18,12 @@
         "out": "audio"
       },
       "guide": [
-        "WATCH REF TIME light: the clock follows the NRC.",
-        "PUSH ◀ ▶ to pick a TCG, ▲ ▼ for its rate, OK for its RUN.",
-        "PICK LTC A and LTC B on WATCH to compare two timecodes.",
-        "SPK plays a TCG on this computer's speaker: turn it down, push twice."
+        "WATCH REF TIME light: the clock follows NRC.",
+        "PUSH ◀ ▶ to pick a TCG.",
+        "PUSH ▲ ▼ for its rate, OK for RUN.",
+        "PICK LTC A and LTC B on WATCH.",
+        "PUSH SPK twice: turn the speaker down first.",
+        "WATCH B − A: the two timecodes compared."
       ]
     },
     {
@@ -43,9 +45,10 @@
       },
       "guide": [
         "PUSH RECEIVE and allow the location.",
-        "WAIT for SAT TIME: five fixes on the tenth of a second.",
-        "READ GNSS − NTP on COMPARE; PAGE for the rest.",
-        "DELAY, DIGIT, UP set the delivery delay."
+        "WATCH SAT TIME light: five fixes agree.",
+        "PUSH DELAY, DIGIT, UP: the delivery delay.",
+        "PUSH PAGE for the rest of COMPARE.",
+        "WATCH GNSS − NTP on COMPARE."
       ]
     }
   ]
