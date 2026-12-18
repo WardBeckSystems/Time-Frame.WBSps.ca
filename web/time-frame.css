@@ -1,0 +1,147 @@
+/*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
+/* TIME FRAME (Time-Frame.WBSps.ca/web): the M752F TIME CODE FRAME (10 modules, 1750 × 574.2 px at zoom 1) and the
+   M752N GNSS / NTP COMPARE (5 modules). Every colour is a theme token with a Ward-Beck default:
+     the plate and inks      --wbs-plate, --wbs-ink, --wbs-legend (each theme's)
+     --tf-accent             the theme's colour: the band over the panel and each card, the OK key
+     --tf-face, --tf-card    the recessed panel and the cards on the plate
+     --tf-glass, --tf-glass-edge   the screens' glass
+     --tf-key-top, --tf-key-bottom, --tf-key-ink   the keys
+     --tf-membrane, --tf-membrane-ink, --tf-dome, --tf-dome-ink   the M752N's membrane and its domed keys
+     --tf-ink-dots           the dots' colour name, read by look.ts (red, green, yellow, blue)
+   Each theme sets them in css/themes/<theme>.css, and nothing here names a theme. */
+
+.tf-mod { --tf-a: var(--tf-accent, var(--wbs-legend, #ea580c)); }
+
+/* ───── the screens ───── */
+.tf-glass { box-sizing: border-box; width: 100%; padding: 4px; border-radius: 3px; display: flex; flex-direction: column; gap: 3px;
+  background: var(--tf-glass, #050607); box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.9), 0 0 0 1px var(--tf-glass-edge, #000); }
+.tf-glass .dm-name { display: block; width: 100%; max-width: none; padding: 0 !important; background: transparent !important; box-shadow: none !important; border: 0 !important; }
+.tf-glass .dm-name svg { display: block; width: 100%; height: auto; }
+
+/* ───── the lamps ───── */
+.tf-lamp { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.65), inset 0 -1px 2px rgba(0, 0, 0, 0.5);
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.45) 0 12%, #4a4f55 40%, #1d2024 100%); }
+.tf-green { background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.4) 0 12%, #2b4a31 40%, #10200f 100%); }
+.tf-red { background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.4) 0 12%, #5a2522 40%, #250a09 100%); }
+.tf-yellow { background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.4) 0 12%, #5a4b16 40%, #231c05 100%); }
+.tf-green.lit { background: radial-gradient(circle at 38% 32%, #fff 0 10%, #b4ffac 26%, #37e046 58%, #128a22); box-shadow: 0 0 0 1px #14401b, 0 0 7px 2px rgba(60, 235, 80, 0.75); }
+.tf-red.lit { background: radial-gradient(circle at 38% 32%, #fff 0 10%, #ffbdb2 26%, #ff3a32 58%, #a80f12); box-shadow: 0 0 0 1px #4d1211, 0 0 7px 2px rgba(255, 60, 50, 0.7); }
+.tf-yellow.lit { background: radial-gradient(circle at 38% 32%, #fff 0 10%, #fff3a0 26%, #ffd21f 58%, #8a6d00); box-shadow: 0 0 0 1px #4a3a00, 0 0 7px 2px rgba(255, 210, 31, 0.8); }
+.tf-lampcell { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
+.tf-lampcell small { font: 800 7.5px/1 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.04em; white-space: nowrap; }
+.tf-lamps { display: flex; justify-content: center; gap: 7px; }
+.tf-lamps.tf-col { flex-direction: column; gap: 12px; margin-top: 10px; }
+
+/* ───── the keys ───── */
+.tf-key { padding: 0; border: 1px solid #000; border-radius: 4px; cursor: pointer; touch-action: manipulation; color: var(--tf-key-ink, #f2f4f6);
+  background: linear-gradient(180deg, var(--tf-key-top, #34383f) 0%, var(--tf-key-bottom, #111316) 100%);
+  font: 800 11px/1 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.03em;
+  box-shadow: 0 2px 0 #000, inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+.tf-key:active:not(:disabled) { transform: translateY(1px); box-shadow: 0 1px 0 #000, inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+.tf-key:focus-visible, .tf-btn:focus-visible, .tf-dome:focus-visible, .tf-out:focus-visible { outline: 2px solid var(--focus-ring, #38bdf8); outline-offset: 1px; }
+.tf-key:disabled { cursor: default; opacity: 0.55; }
+.tf-arrow { font-size: 12px; }
+.tf-key.tf-ok { background: linear-gradient(180deg, color-mix(in srgb, var(--tf-a) 80%, #fff) 0%, var(--tf-a) 55%, color-mix(in srgb, var(--tf-a) 70%, #000) 100%); color: #fff; text-shadow: 0 1px 1px rgba(0, 0, 0, 0.6); }
+.tf-btn { width: 100%; height: 22px; padding: 0; border: 1px solid #000; border-radius: 3px; cursor: pointer; touch-action: manipulation;
+  font: 900 9px/1 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.1em; color: #f2f4f6;
+  background: linear-gradient(180deg, var(--tf-key-top, #34383f), var(--tf-key-bottom, #111316)); box-shadow: 0 2px 0 #000; }
+.tf-btn.tf-spk { color: #241c00; background: linear-gradient(180deg, #8a7a2a 0%, #4a3f0e 100%); }
+.tf-btn.tf-spk.lit, .tf-btn.tf-spk.armed.blink { background: linear-gradient(180deg, #fff09a 0%, #ffd21f 100%); box-shadow: 0 0 9px rgba(255, 210, 31, 0.85), 0 2px 0 #000; }
+
+/* ───── M752F: the front panel ───── */
+.tf-frame { gap: 5px; }
+.tf-panel { flex: none; height: 132px; box-sizing: border-box; display: flex; align-items: center; gap: 22px; padding: 8px 18px;
+  border-top: 4px solid var(--tf-a); border-radius: 3px; background: var(--tf-face, rgba(0, 0, 0, 0.3));
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.6), inset 0 -1px 0 rgba(255, 255, 255, 0.1), 0 1px 0 rgba(255, 255, 255, 0.12); }
+.tf-plate { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; color: var(--wbs-ink, #e6eaee); }
+.tf-plate b { font: 900 26px/1 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.08em; white-space: nowrap; }
+.tf-plate small { font: 700 11px/1 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.3em; opacity: 0.75; }
+.tf-lcd { flex: none; width: 360px; padding: 6px 10px; gap: 4px; }
+.tf-pad { flex: none; display: flex; align-items: center; gap: 10px; }
+.tf-fcol { display: flex; flex-direction: column; gap: 10px; }
+.tf-fcol .tf-key { width: 44px; height: 30px; }
+.tf-diamond { display: grid; grid-template-columns: repeat(3, 38px); grid-template-rows: repeat(3, 28px); gap: 4px; }
+.tf-status { flex: none; width: 300px; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; color: var(--wbs-ink, #e6eaee);
+  font: 800 11px/1 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.05em; }
+.tf-status li { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+
+/* ───── M752F: the cards, each half a module ───── */
+.tf-cards { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 0 3px; }
+.tf-card { position: relative; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 0 5px 6px;
+  border-radius: 3px; background: var(--tf-card, rgba(255, 255, 255, 0.04)); color: var(--wbs-ink, #e6eaee);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+.tf-card-name { align-self: stretch; margin: 0 -5px; padding: 4px 0 3px; border-radius: 3px 3px 0 0; text-align: center; white-space: nowrap; overflow: hidden;
+  background: var(--tf-a); color: #fff; font: 900 9.5px/1 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.08em; text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45); }
+.tf-legend { font: 700 7px/1.45 'Helvetica Neue', Helvetica, Arial, sans-serif; text-align: center; opacity: 0.9; }
+.tf-host { font: 700 9px/1 ui-monospace, 'SF Mono', Menlo, monospace; opacity: 0.9; }
+.tf-ntp .tf-glass { width: 92%; }
+.tf-tcg { cursor: pointer; }
+/* the generator the front panel has picked glows */
+.tf-card.tf-picked { box-shadow: inset 0 0 0 2px #39ff6e, 0 0 12px rgba(57, 255, 110, 0.5); z-index: 1; }
+.tf-gen-diamond { grid-template-columns: repeat(3, 23px); grid-template-rows: repeat(3, 21px); gap: 2px; }
+.tf-dkey { font-size: 9px; border-radius: 3px; }
+.tf-dkey.tf-run { font-size: 7px; letter-spacing: 0; background: linear-gradient(180deg, #1a3d20 0%, #08160a 100%); }
+.tf-dkey.tf-run.lit { background: linear-gradient(180deg, #6cff8c 0%, #18a83c 100%); color: #04220c; box-shadow: 0 0 8px rgba(57, 255, 110, 0.7), 0 2px 0 #000; }
+.tf-tcg .tf-spk { margin-top: auto; }
+.tf-chg .tf-btn { margin-top: auto; }
+.tf-watch { width: 94%; display: flex; flex-direction: column; gap: 3px; }
+.tf-watch > small { font: 800 8.5px/1 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.06em; }
+.tf-watch select { width: 100%; min-width: 0; padding: 2px; border: 1px solid #000; border-radius: 2px; background: #15171a; color: #f2f4f6; font: 700 9px/1.2 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+
+/* ───── M752N: the plate, the membrane, the domes ───── */
+.tf-compare { gap: 4px; }
+.tf-n-plate { position: relative; flex: 1 1 auto; min-height: 0; margin: 2px 2px 0; padding: 16px 44px 14px; box-sizing: border-box; border-radius: 6px;
+  display: flex; flex-direction: column; gap: 12px; color: var(--wbs-ink, #e6eaee);
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px),
+    linear-gradient(115deg, rgba(255, 255, 255, 0.12) 0%, transparent 35%, rgba(255, 255, 255, 0.06) 60%, transparent 100%),
+    var(--tf-face, rgba(0, 0, 0, 0.18));
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.28), inset -2px -2px 0 rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(0, 0, 0, 0.55), 3px 5px 8px rgba(0, 0, 0, 0.5);
+  border-top: 5px solid var(--tf-a); }
+/* captive screws in the plate's corners */
+.tf-cap { position: absolute; width: 22px; height: 22px; border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #ffffff 0 6%, #d9dde1 26%, #8e969d 62%, #444a50 100%);
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.45), 0 0 0 3px rgba(255, 255, 255, 0.35), 2px 3px 4px rgba(0, 0, 0, 0.45); }
+.tf-cap::after { content: ''; position: absolute; inset: 5px; background: linear-gradient(135deg, #0b0d0e, #4c5459);
+  clip-path: polygon(39% 0, 61% 0, 61% 39%, 100% 39%, 100% 61%, 61% 61%, 61% 100%, 39% 100%, 39% 61%, 0 61%, 0 39%, 39% 39%); }
+.tf-cap.tl { left: 10px; top: 10px; } .tf-cap.tr { right: 10px; top: 10px; transform: rotate(31deg); }
+.tf-cap.bl { left: 10px; bottom: 10px; transform: rotate(-14deg); } .tf-cap.br { right: 10px; bottom: 10px; transform: rotate(57deg); }
+.tf-n-title { margin: 0; text-align: left; font: 900 25px/1 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.1em; }
+.tf-n-title small { display: block; margin-top: 5px; font: 600 12px/1 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.04em; opacity: 0.85; }
+.tf-n-row { display: flex; align-items: stretch; gap: 20px; }
+.tf-membrane { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 9px; padding: 10px 18px 12px; border-radius: 12px;
+  background: var(--tf-membrane, linear-gradient(170deg, #45505b 0%, #2d363f 45%, #22292f 100%)); color: var(--tf-membrane-ink, #eef3f7);
+  box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.6), inset 2px 3px 1px rgba(255, 255, 255, 0.18), 0 1px 0 1px rgba(255, 255, 255, 0.25), 1px 2px 4px 1px rgba(0, 0, 0, 0.45); }
+.tf-n-cap { display: flex; align-items: center; justify-content: space-between; font: 900 12px/1 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.14em; }
+.tf-n-tab { display: flex; gap: 16px; }
+.tf-n-tab .tf-lampcell { flex-direction: row; gap: 6px; }
+.tf-n-tab .tf-lampcell small { font-size: 10px; }
+/* the window: a cut-out in the membrane, the glass set back in it, a glare across */
+.tf-well { position: relative; align-self: center; width: 460px; max-width: 100%; padding: 6px; box-sizing: border-box; border-radius: 7px;
+  background: linear-gradient(160deg, #06090a, #20292f); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 3px 5px #000; }
+.tf-well .tf-glass { padding: 9px 12px; gap: 7px; overflow: hidden; position: relative; }
+.tf-well .tf-glass::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.05) 28%, transparent 28.5%, transparent 74%, rgba(255, 255, 255, 0.06) 74.5%, transparent 100%); }
+.tf-domes { display: flex; gap: 12px; }
+.tf-dome { flex: 1 1 0; min-width: 0; height: 40px; padding: 0; border: 0; border-radius: 10px; cursor: pointer; touch-action: manipulation; color: var(--tf-dome-ink, #10161a);
+  font: 800 13px/1 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.04em;
+  background: radial-gradient(ellipse 80% 60% at 42% 26%, rgba(255, 255, 255, 0.6), transparent 70%), var(--tf-dome, linear-gradient(175deg, #e3e6ea 0%, #c3c8ce 50%, #9aa1a9 100%));
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.7), inset 2px 2px 2px rgba(255, 255, 255, 0.7), inset -2px -3px 4px rgba(0, 0, 0, 0.35), 2px 3px 4px 1px rgba(0, 0, 0, 0.45); }
+.tf-dome:active { transform: translateY(1px); box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.7), inset 3px 4px 7px rgba(0, 0, 0, 0.55); }
+.tf-n-lamps { flex: none; width: 130px; display: grid; grid-template-columns: 1fr 1fr; align-content: center; gap: 18px 10px; }
+.tf-n-lamps .tf-lamp { width: 15px; height: 15px; }
+.tf-n-lamps .tf-lampcell small { font-size: 10px; }
+/* the jacks: the antenna's SMA, the 1PPS out's BNC (a key) */
+.tf-n-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.tf-n-jacks { display: flex; gap: 18px; align-items: flex-end; }
+.tf-jack { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 4px 6px; border: 0; border-radius: 10px; background: none; color: inherit; font-family: inherit; }
+.tf-jack small { font: 800 9.5px/1.1 'Helvetica Neue', Helvetica, Arial, sans-serif; text-align: center; white-space: nowrap; }
+.tf-out { cursor: pointer; touch-action: manipulation; }
+.tf-bnc { position: relative; display: block; width: 44px; height: 44px; border-radius: 50%;
+  background: radial-gradient(circle, #14181a 0 16%, #f2f2ec 18% 30%, #20262a 32% 40%, #e3e6ea 42% 60%, #8b9299 62% 78%, #dfe3e6 80% 100%);
+  box-shadow: 0 0 0 1px #2e3438, 2px 4px 5px rgba(0, 0, 0, 0.5); }
+.tf-bnc::before { content: ''; position: absolute; left: -3px; right: -3px; top: 18px; height: 8px; border-radius: 3px; z-index: -1; background: linear-gradient(180deg, #f6f7f8, #9aa1a8 60%, #5d646b); }
+.tf-sma { display: block; width: 34px; height: 30px; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  background: radial-gradient(circle, #14181a 0 12%, #f3e9c8 14% 26%, #6b4f12 28% 34%, transparent 36%), conic-gradient(from 30deg, #b98318 0 60deg, #7b530a 60deg 120deg, #94660f 120deg 180deg, #d49f2c 180deg 240deg, #fff0b5 240deg 300deg, #f2cb62 300deg 360deg); }
+.tf-out.lit .tf-bnc { box-shadow: 0 0 0 4px #35d33a, 0 0 18px 6px rgba(60, 235, 80, 0.85); }
+.tf-out.armed .tf-bnc { box-shadow: 0 0 0 4px #ffd21f, 0 0 14px 4px rgba(255, 210, 31, 0.7); }

@@ -1,0 +1,52 @@
+{
+  "modules": [
+    {
+      "model": "M752F",
+      "name": "Time Code Frame",
+      "does": "PTP READERS, THE NRC'S NTP, TWO LTC READERS COMPARED AND EIGHT LTC GENERATORS IN ONE FRAME",
+      "view": "timeframe",
+      "archive": null,
+      "from": "M752",
+      "core": {
+        "repo": "WardBeckSystems/Time-Frame.WBSps.ca",
+        "path": "web",
+        "crate": null
+      },
+      "engine": null,
+      "io": {
+        "in": "audio",
+        "out": "audio"
+      },
+      "guide": [
+        "WATCH REF TIME light: the clock follows the NRC.",
+        "PUSH ◀ ▶ to pick a TCG, ▲ ▼ for its rate, OK for its RUN.",
+        "PICK LTC A and LTC B on WATCH to compare two timecodes.",
+        "SPK plays a TCG on this computer's speaker: turn it down, push twice."
+      ]
+    },
+    {
+      "model": "M752N",
+      "name": "GNSS / NTP Compare",
+      "does": "THE PHONE'S SATELLITE TIME AND ITS 1PPS AGAINST NTP",
+      "view": "timeframe",
+      "archive": null,
+      "from": "M752",
+      "core": {
+        "repo": "WardBeckSystems/Time-Frame.WBSps.ca",
+        "path": "web",
+        "crate": null
+      },
+      "engine": null,
+      "io": {
+        "in": "none",
+        "out": "none"
+      },
+      "guide": [
+        "PUSH RECEIVE and allow the location.",
+        "WAIT for SAT TIME: five fixes on the tenth of a second.",
+        "READ GNSS − NTP on COMPARE; PAGE for the rest.",
+        "DELAY, DIGIT, UP set the delivery delay."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "views": [
+    {"view": "timeframe", "minModules": 1, "models": ["M752F"], "selectors": {"[data-tf-tcg]": 8, "[data-tf-lcd]": 4, "[data-tf-ptp]": 20, "[data-tf-ntp]": 10, "select[data-ltc-rx]": 2}, "goldenText": false},
+    {"view": "timeframe", "tab": 2, "minModules": 1, "models": ["M752N"], "selectors": {"[data-tf-n2]": 9, "[data-tf-win] .dm-name": 5}, "goldenText": false}
+  ],
+  "api": [
+    {"path": "/api/ltc", "keys": ["running", "ntp", "rates"]},
+    {"path": "/api/ntp", "keys": ["synchronized", "nrc_servers", "probes"]}
+  ]
+}
