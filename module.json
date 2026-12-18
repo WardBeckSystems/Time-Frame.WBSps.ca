@@ -18,7 +18,7 @@
         "out": "audio"
       },
       "guide": [
-        "WATCH REF TIME light: the clock follows NRC.",
+        "WATCH REF TIME light: locked to time server.",
         "PUSH ◀ ▶ to pick a TCG.",
         "PUSH ▲ ▼ for its rate, OK for RUN.",
         "PICK LTC A and LTC B on WATCH.",
