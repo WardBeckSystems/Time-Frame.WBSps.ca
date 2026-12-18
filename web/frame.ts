@@ -55,6 +55,8 @@ const REF_WORD: Record<Ref, string> = { utc: 'UTC', computer: 'COMP', offset: 'O
 const MONTH = 'JANFEBMARAPRMAYJUNJULAUGSEPOCTNOVDEC';
 /** The speaker's number for TCG n is SPK_BASE + n (the other faces use 1-8, 101-110 and 300). */
 export const SPK_BASE = 500;
+/** The speaker's number for the pulses: PPS_BASE + 1 (1PPS) or + 10 (10PPS); armed, they are 100 + 1 or 100 + 10. */
+const PPS_BASE = 600;
 /** How long a SPK press stays armed, ms. */
 const ARM_MS = 6000;
 /** The screen of the front panel: four lines of this many letters. */
@@ -189,6 +191,7 @@ export class FrameFace {
           <i></i>${key('down', '▼', 'the picked generator: the rate before', ' tf-arrow')}<i></i>
         </div>
         <div class="tf-fcol">${key('esc', 'ESC', 'home, nothing picked')}</div>
+        <div class="tf-fcol">${[1, 10].map((p) => key(`pps${p}`, `${p}PPS`, speaker.playing === PPS_BASE + p ? `the ${p} pulses a second on this computer's speaker: press to stop` : `${p} pulse${p > 1 ? 's' : ''} a second as clicks on this computer's speaker, on the UTC second. LOUD: turn the volume down, then press twice`, ` tf-pps${speaker.playing === PPS_BASE + p ? ' lit' : ''}${this.armed === 100 + p ? ' armed' : ''}`)).join('')}</div>
       </div>
       <ul class="tf-status">
         <li>${lampHtml('green', sync && nrc)}REF TIME</li>
@@ -310,7 +313,23 @@ export class FrameFace {
     this.changed();
   }
 
+  /** 1PPS / 10PPS (user, 2026-12-17: "complete all those things", the pulses of the original's spare slot): clicks on the
+   *  speaker on the UTC second, as SPK: the first press arms and warns, a second within 6 s plays, on the one playing stops. */
+  private pulseKey(p: 1 | 10): void {
+    const id = PPS_BASE + p;
+    if (speaker.playing === id) { speaker.stop(); this.armed = 0; this.page = 'home'; }
+    else if (this.armed === 100 + p && performance.now() - this.armedAt < ARM_MS) {
+      this.armed = 0; this.page = 'home';
+      void speaker.play(id, { num: 25, den: 1, drop: false }, 0, p);
+    } else {
+      this.armed = 100 + p; this.armedAt = performance.now(); this.page = 'warn';
+      setTimeout(() => { if (this.armed === 100 + p && performance.now() - this.armedAt >= ARM_MS - 50) { this.armed = 0; if (this.page === 'warn') this.page = 'home'; this.changed(); } }, ARM_MS);
+    }
+    this.changed();
+  }
+
   private front(k: string): void {
+    if (k === 'pps1' || k === 'pps10') { this.pulseKey(k === 'pps1' ? 1 : 10); return; }
     const n = this.picked;
     if (k === 'f1') { this.page = 'home'; this.armed = 0; }
     else if (k === 'esc') { this.page = 'home'; this.picked = 0; this.armed = 0; }
@@ -360,6 +379,7 @@ export class FrameFace {
   fresh(): void { this.screens.clear(); }
 
   private lcd(): string[] {
+    if (this.page === 'warn' && this.armed > 100) return ['PULSES TO THE SPEAKER', 'LOUD CLICKS!', 'TURN VOLUME DOWN', `${this.armed - 100}PPS AGAIN`];
     if (this.page === 'warn' && this.armed) return ['LTC TO THE SPEAKER', 'LOUD HARSH BUZZ!', 'TURN VOLUME DOWN', `SPK AGAIN: TCG ${this.armed}`];
     const n = this.picked;
     if (this.page === 'gen' && n) {
@@ -416,7 +436,7 @@ export class FrameFace {
       const lines = [r.name.replace(' DF', 'D'), REF_WORD[g.ref], tc.slice(0, 5), tc.slice(6)];
       lines.forEach((l, k) => this.screens.put(q(`[data-tf-tc="${n}:${k}"]`), l, 6, shown ? ink : 'red'));
     });
-    root.querySelectorAll<HTMLElement>('.tf-spk.armed').forEach((b) => b.classList.toggle('blink', blink));
+    root.querySelectorAll<HTMLElement>('.tf-spk.armed, .tf-pps.armed').forEach((b) => b.classList.toggle('blink', blink));
   }
 
   /** The API card of a RUN key (the hover lens). */
