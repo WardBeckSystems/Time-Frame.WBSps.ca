@@ -24,7 +24,7 @@
  *                 rate and reference are the same generator.
  */
 
-import { ltc, label, RATES, REFS, compareText, readerOf, type Rate, type Ref } from '../../LTC.WBSps.ca/web/ltc';
+import { ltc, label, RATES, REFERENCES, compareText, readerOf, type Rate, type Reference } from '../../LTC.WBSps.ca/web/ltc';
 import { pick } from '../../LTC.WBSps.ca/web/TCR';
 import { speaker } from '../../LTC.WBSps.ca/web/ltc-speaker';
 import { tapBase } from '../../src/core/tap-base';
@@ -32,7 +32,7 @@ import type { ApiTarget } from '../../src/app/api-hover';
 import { escapeHtml, two, lampHtml, lampCell, dotLine, themeInk, Screens } from './look';
 
 /** One generator card: its rate key and its reference. */
-interface Generator { rate: string; ref: Ref }
+interface Generator { rate: string; ref: Reference }
 /** One NRC server's answer to the Tap's query. */
 interface Probe { state?: string; offset?: string; delay?: string; stratum?: string; address?: string; t?: number }
 /** What the faces read of GET /api/ntp. */
@@ -52,7 +52,7 @@ interface PtpClock {
 const STORE = 'xtm.timeframe';
 /** The NRC's two servers, NTP 1 and NTP 2. */
 const NRC = ['time.nrc.ca', 'time.chu.nrc.ca'] as const;
-const REFERENCE_WORD: Record<Ref, string> = { utc: 'UTC', computer: 'COMP', offset: 'OFFS', tai: 'TAI' };
+const REFERENCE_WORD: Record<Reference, string> = { utc: 'UTC', computer: 'COMP', offset: 'OFFS', tai: 'TAI' };
 const MONTH = 'JANFEBMARAPRMAYJUNJULAUGSEPOCTNOVDEC';
 /** The speaker's number for TCG number `n` is SPEAKER_BASE + `n` (the other faces use 1-8, 101-110 and 300). */
 export const SPEAKER_BASE = 500;
@@ -102,7 +102,7 @@ function loadGenerators(): { gens: Generator[]; picked: number } {
     const saved = JSON.parse(localStorage.getItem(STORE) || '{}');
     const generators = first().map((fallback, generatorIndex) => {
       const savedGenerator = saved.gens?.[generatorIndex];
-      return savedGenerator && RATES.some((rate) => rate.key === savedGenerator.rate) && REFS.includes(savedGenerator.ref) ? { rate: String(savedGenerator.rate), ref: savedGenerator.ref as Ref } : fallback;
+      return savedGenerator && RATES.some((rate) => rate.key === savedGenerator.rate) && REFERENCES.includes(savedGenerator.ref) ? { rate: String(savedGenerator.rate), ref: savedGenerator.ref as Reference } : fallback;
     });
     const picked = Number(saved.picked);
     return { gens: generators, picked: picked >= 1 && picked <= 8 ? picked : 0 };
@@ -279,8 +279,8 @@ export class FrameFace {
       const rateIndex = RATES.findIndex((rate) => rate.key === generator.rate), by = keyName === 'up' ? 1 : RATES.length - 1;
       generator.rate = RATES[(rateIndex + by) % RATES.length]!.key;
     } else {
-      const referenceIndex = REFS.indexOf(generator.ref), by = keyName === 'right' ? 1 : REFS.length - 1;
-      generator.ref = REFS[(referenceIndex + by) % REFS.length]!;
+      const referenceIndex = REFERENCES.indexOf(generator.ref), by = keyName === 'right' ? 1 : REFERENCES.length - 1;
+      generator.ref = REFERENCES[(referenceIndex + by) % REFERENCES.length]!;
     }
     if (speaker.playing === SPEAKER_BASE + generatorNumber) speaker.retune(rateOf(generator), ltc.shift(generator.rate, generator.ref));
   }
