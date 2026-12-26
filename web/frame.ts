@@ -29,7 +29,8 @@ import { pick } from '../../LTC.WBSps.ca/web/TCR';
 import { speaker } from '../../LTC.WBSps.ca/web/ltc-speaker';
 import { tapBase } from '../../src/core/tap-base';
 import type { ApiTarget } from '../../src/app/api-hover';
-import { escapeHtml, two, lampHtml, lampCell, dotLine, themeInk, Screens } from './look';
+import { two, lampHtml, lampCell, dotLine, themeInk, Screens } from './look';
+import { escapeMarkup } from '../../src/core/escape-markup';
 
 /** One generator card: its rate key and its reference. */
 interface Generator { rate: string; ref: Reference }
@@ -180,7 +181,7 @@ export class FrameFace {
   private panel(): string {
     const on = ltc.online, sync = !!ltc.state?.ntp.synchronized, nrc = !!this.ntp?.nrc_primary;
     const key = (keyName: string, face: string, does: string, className = '') =>
-      `<button type="button" class="tf-key${className}" data-tf-front="${keyName}" title="${escapeHtml(`${face}: ${does}`)}" aria-label="${escapeHtml(`${face}: ${does}`)}">${face}</button>`;
+      `<button type="button" class="tf-key${className}" data-tf-front="${keyName}" title="${escapeMarkup(`${face}: ${does}`)}" aria-label="${escapeMarkup(`${face}: ${does}`)}">${face}</button>`;
     return `<div class="tf-panel">
       <div class="tf-plate"><b>TIME CODE FRAME</b><small>LTC · NTP · PTP</small></div>
       <div class="tf-glass tf-lcd" aria-live="off">${[0, 1, 2, 3].map((lineIndex) => dotLine(`data-tf-lcd="${lineIndex}"`, LCD_COLUMNS)).join('')}</div>
@@ -217,7 +218,7 @@ export class FrameFace {
       const server = this.server(card.index), probe = server.probe, answers = probe?.state === 'standby';
       name = `NTP ${card.index + 1}`;
       title = `NTP ${card.index + 1}: ${server.name} (National Research Council Canada), as the Tap's own NTP query finds it${server.primary ? '. PRIMARY: the clock follows it' : ''}`;
-      body = `<div class="tf-host">${escapeHtml(server.name)}</div>
+      body = `<div class="tf-host">${escapeMarkup(server.name)}</div>
         <div class="tf-lamps">${lampCell('green', server.primary, 'PRIMARY')}${lampCell('green', answers, 'ANSWER')}${lampCell('red', ltc.online && !!this.ntp && !!probe && !answers, 'FAIL')}${lampCell('green', !!this.ntp?.synchronized, 'SYNC')}</div>
         <div class="tf-glass">${[0, 1, 2, 3, 4].map((lineIndex) => dotLine(`data-tf-ntp="${card.index}:${lineIndex}"`, 10)).join('')}</div>
         <div class="tf-legend">STATE · OFFSET ms · DELAY ms · STRATUM · ANSWERED UTC</div>`;
@@ -226,7 +227,7 @@ export class FrameFace {
       name = 'CHANGE';
       title = 'CHANGEOVER: which NRC server the clock follows';
       body = `<div class="tf-lamps tf-col">${lampCell('green', firstLeads, 'NTP 1')}${lampCell('green', secondLeads, 'NTP 2')}${lampCell('red', neither, 'ALARM')}</div>
-        ${neither && this.ntp?.fix ? `<button type="button" class="tf-btn" data-tf-fix title="${escapeHtml(this.ntp.fix.title)}: the commands that make the clock follow the NRC">FIX</button>` : ''}`;
+        ${neither && this.ntp?.fix ? `<button type="button" class="tf-btn" data-tf-fix title="${escapeMarkup(this.ntp.fix.title)}: the commands that make the clock follow the NRC">FIX</button>` : ''}`;
     } else if (card.kind === 'watch') {
       const on = ltc.online, firstReader = readerOf(ltc.state, 0), secondReader = readerOf(ltc.state, 1);
       name = 'WATCH';
@@ -240,21 +241,21 @@ export class FrameFace {
       title = `TCG ${generatorNumber}: LTC ${rate.name} ${REFERENCE_WORD[generator.ref]}, the flow wbs-ltc-${generator.rate}-${generator.ref}. Touch the card to pick it on the front panel`;
       extra = ` data-tf-tcg="${generatorNumber}"`;
       const diamondKey = (keyName: string, face: string, does: string) =>
-        `<button type="button" class="tf-key tf-dkey" data-tf-gen="${keyName}" data-tf-n="${generatorNumber}" title="${escapeHtml(`TCG ${generatorNumber} ${face}: ${does}`)}" aria-label="${escapeHtml(`TCG ${generatorNumber} ${face}: ${does}`)}">${face}</button>`;
+        `<button type="button" class="tf-key tf-dkey" data-tf-gen="${keyName}" data-tf-n="${generatorNumber}" title="${escapeMarkup(`TCG ${generatorNumber} ${face}: ${does}`)}" aria-label="${escapeMarkup(`TCG ${generatorNumber} ${face}: ${does}`)}">${face}</button>`;
       const runWhy = !ltc.online ? 'Start the Ward-Beck Audio Tap: it makes the timecode' : isHouse(generator) ? 'TC100 UTC always runs: the house timecode' : 'RUN: the timecode and its transmitter on or off';
       body = `<div class="tf-lamps">${lampCell('green', run, 'RUN')}${lampCell('green', ltc.online && (generator.ref !== 'utc' || !!ltc.state?.ntp.synchronized), 'REF')}${lampCell('yellow', playing || this.armed === generatorNumber, 'SPK')}</div>
         <div class="tf-glass tf-small">${[0, 1, 2, 3].map((lineIndex) => dotLine(`data-tf-tc="${generatorNumber}:${lineIndex}"`, 6)).join('')}</div>
         <div class="tf-diamond tf-gen-diamond">
           <i></i>${diamondKey('up', '▲', 'the next rate')}<i></i>
-          ${diamondKey('left', '◀', 'the reference before')}<button type="button" class="tf-key tf-dkey tf-run${run ? ' lit' : ''}" data-tf-gen="run" data-tf-n="${generatorNumber}" aria-pressed="${run}"${!ltc.online || isHouse(generator) ? ' disabled' : ''} title="${escapeHtml(runWhy)}" aria-label="TCG ${generatorNumber} RUN">RUN</button>${diamondKey('right', '▶', 'the next reference')}
+          ${diamondKey('left', '◀', 'the reference before')}<button type="button" class="tf-key tf-dkey tf-run${run ? ' lit' : ''}" data-tf-gen="run" data-tf-n="${generatorNumber}" aria-pressed="${run}"${!ltc.online || isHouse(generator) ? ' disabled' : ''} title="${escapeMarkup(runWhy)}" aria-label="TCG ${generatorNumber} RUN">RUN</button>${diamondKey('right', '▶', 'the next reference')}
           <i></i>${diamondKey('down', '▼', 'the rate before')}<i></i>
         </div>
         <button type="button" class="tf-btn tf-spk${playing ? ' lit' : ''}${this.armed === generatorNumber ? ' armed' : ''}" data-tf-gen="spk" data-tf-n="${generatorNumber}" aria-pressed="${playing}"
-          title="${escapeHtml(playing ? `TCG ${generatorNumber} is on this computer's speaker: press to stop` : `TCG ${generatorNumber}'s LTC on this computer's speaker. LTC is a LOUD, harsh buzz: turn the volume down, then press twice`)}">SPK</button>`;
+          title="${escapeMarkup(playing ? `TCG ${generatorNumber} is on this computer's speaker: press to stop` : `TCG ${generatorNumber}'s LTC on this computer's speaker. LTC is a LOUD, harsh buzz: turn the volume down, then press twice`)}">SPK</button>`;
     }
     const pickedClass = card.kind === 'tcg' && card.number === this.picked ? ' tf-picked' : '';
-    return `<div class="tf-card tf-${card.kind}${pickedClass}" style="grid-column:span ${span}"${extra} title="${escapeHtml(title)}">
-      <div class="tf-card-name">${escapeHtml(name)}</div>${body}
+    return `<div class="tf-card tf-${card.kind}${pickedClass}" style="grid-column:span ${span}"${extra} title="${escapeMarkup(title)}">
+      <div class="tf-card-name">${escapeMarkup(name)}</div>${body}
     </div>`;
   }
 
@@ -355,10 +356,10 @@ export class FrameFace {
     box.className = 'pg-fix-backdrop';
     box.innerHTML = `<div class="pg-fix" role="dialog" aria-modal="true" aria-labelledby="tfFixTitle">
         <div class="pg-fix-kicker">M752F TIME CODE FRAME · NTP</div>
-        <h3 id="tfFixTitle">${escapeHtml(fix.title)}</h3>
-        <p class="pg-fix-why">${escapeHtml(fix.why)}</p>
-        ${(fix.options ?? []).map((option, optionIndex) => `<div class="pg-fix-opt"><div class="pg-fix-opt-head"><b>${escapeHtml(option.label)}</b>${option.note ? `<span>${escapeHtml(option.note)}</span>` : ''}</div>
-          <div class="pg-fix-cmd"><code>${escapeHtml(option.command)}</code><button type="button" data-tf-copy="${optionIndex}">Copy</button></div></div>`).join('')}
+        <h3 id="tfFixTitle">${escapeMarkup(fix.title)}</h3>
+        <p class="pg-fix-why">${escapeMarkup(fix.why)}</p>
+        ${(fix.options ?? []).map((option, optionIndex) => `<div class="pg-fix-opt"><div class="pg-fix-opt-head"><b>${escapeMarkup(option.label)}</b>${option.note ? `<span>${escapeMarkup(option.note)}</span>` : ''}</div>
+          <div class="pg-fix-cmd"><code>${escapeMarkup(option.command)}</code><button type="button" data-tf-copy="${optionIndex}">Copy</button></div></div>`).join('')}
         <p class="pg-fix-how">Paste it in a terminal and press Enter (it asks for your password). NTP 1 or NTP 2 lights PRIMARY once the clock follows the NRC.</p>
         <div class="pg-fix-actions"><button type="button" data-tf-close>Not now</button></div>
       </div>`;

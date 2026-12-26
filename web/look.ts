@@ -8,10 +8,8 @@
  */
 
 import { setDotName, type DotColour } from '../../src/views/xtm/lib/dot-name';
+import { escapeMarkup } from '../../src/core/escape-markup';
 
-/** Escapes text for HTML (HyperText Markup Language). */
-export const escapeHtml = (text: unknown): string =>
-  String(text ?? '').replace(/[&<>"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[character]!));
 
 /** Two digits. */
 export const two = (number: number): string => String(number).padStart(2, '0');
@@ -22,7 +20,7 @@ export const lampHtml = (tone: 'green' | 'red' | 'yellow' | 'blue', on: boolean,
 
 /** A lamp with its legend under it. */
 export const lampCell = (tone: 'green' | 'red' | 'yellow' | 'blue', on: boolean, legend: string, id = ''): string =>
-  `<span class="tf-lampcell">${lampHtml(tone, on, id)}<small>${escapeHtml(legend)}</small></span>`;
+  `<span class="tf-lampcell">${lampHtml(tone, on, id)}<small>${escapeMarkup(legend)}</small></span>`;
 
 /** A screen line of `cols` letters, named by `attr` (data-…). */
 export const dotLine = (attribute: string, columns: number): string => `<span class="dm-name" ${attribute} style="--dm-cols:${columns}"></span>`;
