@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "interfaceVersion": 1,
+  "path": "Time-Frame.WBSps.ca",
+  "shell": {
+    "repository": "https://github.com/WardBeckSystems/XTM.WBSps.ca.git",
+    "commit": "a9f051b65b3c317d087279e534c4ec13c90a34f0"
+  },
+  "takes": {
+    "shell": [
+      "src/app/api-hover",
+      "src/audio/engine/racks",
+      "src/core/tap-base",
+      "src/modules/rack-patch",
+      "src/modules/visible-loop",
+      "src/views/xtm/lib/dot-name"
+    ],
+    "otherModules": [
+      "LTC.WBSps.ca/web/TCR",
+      "LTC.WBSps.ca/web/ltc",
+      "LTC.WBSps.ca/web/ltc-speaker"
+    ],
+    "packages": [],
+    "audioTapWorkspace": [],
+    "gitCrates": [],
+    "outside": []
+  },
+  "selfContained": false,
+  "notYet": [
+    "imports other modules: LTC.WBSps.ca"
+  ]
+}
