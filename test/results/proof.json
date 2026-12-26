@@ -1,0 +1,105 @@
+{
+ "format": 1,
+ "units": {
+  "api": {
+   "format": 1,
+   "unit": "api",
+   "status": "skipped",
+   "why": "--no-api",
+   "date": "2026-12-26T13:37:30Z",
+   "fingerprint": "b26d3f24cd3e2c471df686e26fa1eeec0af4bee5b01a0cf6e69b93034925fd3a",
+   "shellCommit": "ec40e7198b19f5bf802d6b33c4d6a165d9fa4ced",
+   "moduleCommit": "977fd454a5b53b11d724cf1eed2a770527b875d2",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "adfb9460c413"
+  },
+  "checks": {
+   "format": 1,
+   "unit": "checks",
+   "status": "skipped",
+   "why": "none listed",
+   "date": "2026-12-26T13:37:30Z",
+   "fingerprint": "b26d3f24cd3e2c471df686e26fa1eeec0af4bee5b01a0cf6e69b93034925fd3a",
+   "shellCommit": "ec40e7198b19f5bf802d6b33c4d6a165d9fa4ced",
+   "moduleCommit": "977fd454a5b53b11d724cf1eed2a770527b875d2",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "adfb9460c413"
+  },
+  "golden": {
+   "format": 1,
+   "unit": "golden",
+   "status": "skipped",
+   "why": "timeframe: no test/golden/timeframe.json (write it with --bless)",
+   "date": "2026-12-26T13:37:30Z",
+   "fingerprint": "b26d3f24cd3e2c471df686e26fa1eeec0af4bee5b01a0cf6e69b93034925fd3a",
+   "shellCommit": "ec40e7198b19f5bf802d6b33c4d6a165d9fa4ced",
+   "moduleCommit": "977fd454a5b53b11d724cf1eed2a770527b875d2",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "adfb9460c413"
+  },
+  "links": {
+   "format": 1,
+   "unit": "links",
+   "status": "pass",
+   "why": "3 pages, 20 links, external skipped",
+   "date": "2026-12-26T13:37:30Z",
+   "fingerprint": "b26d3f24cd3e2c471df686e26fa1eeec0af4bee5b01a0cf6e69b93034925fd3a",
+   "shellCommit": "ec40e7198b19f5bf802d6b33c4d6a165d9fa4ced",
+   "moduleCommit": "977fd454a5b53b11d724cf1eed2a770527b875d2",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "adfb9460c413"
+  },
+  "rust": {
+   "format": 1,
+   "unit": "rust",
+   "status": "skipped",
+   "why": "--no-rust",
+   "date": "2026-12-26T13:37:30Z",
+   "fingerprint": "b26d3f24cd3e2c471df686e26fa1eeec0af4bee5b01a0cf6e69b93034925fd3a",
+   "shellCommit": "ec40e7198b19f5bf802d6b33c4d6a165d9fa4ced",
+   "moduleCommit": "977fd454a5b53b11d724cf1eed2a770527b875d2",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "adfb9460c413"
+  }
+ },
+ "sets": {
+  "adfb9460c413": [
+   "Time-Frame.WBSps.ca/LICENSE",
+   "Time-Frame.WBSps.ca/NOTICE",
+   "Time-Frame.WBSps.ca/README.md",
+   "Time-Frame.WBSps.ca/TEST.md",
+   "Time-Frame.WBSps.ca/midi/README.md",
+   "Time-Frame.WBSps.ca/midi/profile.json",
+   "Time-Frame.WBSps.ca/module-interface.json",
+   "Time-Frame.WBSps.ca/module.json",
+   "Time-Frame.WBSps.ca/test/module-test.json",
+   "Time-Frame.WBSps.ca/test/run.mjs",
+   "Time-Frame.WBSps.ca/web/compare.ts",
+   "Time-Frame.WBSps.ca/web/fixclock.ts",
+   "Time-Frame.WBSps.ca/web/frame.ts",
+   "Time-Frame.WBSps.ca/web/index.ts",
+   "Time-Frame.WBSps.ca/web/look.ts",
+   "Time-Frame.WBSps.ca/web/time-frame.css"
+  ]
+ }
+}
