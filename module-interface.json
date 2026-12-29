@@ -1,7 +1,7 @@
 {
   "format": 1,
   "interfaceVersion": 1,
-  "path": "Time-Frame.WBSps.ca",
+  "path": "SUB MODULE - Time-Frame.WBSps.ca",
   "shell": {
     "repository": "https://github.com/WardBeckSystems/XTM.WBSps.ca.git",
     "commit": "db1b52c5c038396cba1c11b8185f8997b133ad0b"
@@ -17,9 +17,9 @@
       "src/views/xtm/lib/dot-name"
     ],
     "otherModules": [
-      "LTC.WBSps.ca/web/TCR",
-      "LTC.WBSps.ca/web/ltc",
-      "LTC.WBSps.ca/web/ltc-speaker"
+      "SUB MODULE - LTC.WBSps.ca/web/TCR",
+      "SUB MODULE - LTC.WBSps.ca/web/ltc",
+      "SUB MODULE - LTC.WBSps.ca/web/ltc-speaker"
     ],
     "packages": [],
     "audioTapWorkspace": [],

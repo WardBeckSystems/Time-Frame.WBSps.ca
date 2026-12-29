@@ -16,8 +16,8 @@ import { patchRack } from '../../src/modules/rack-patch';
 import { shownFrames, drawWhenShown, ShownTimer } from '../../src/modules/visible-loop';
 import { registerApiHover } from '../../src/app/api-hover';
 import { racks } from '../../src/audio/engine/racks';
-import { ltc } from '../../LTC.WBSps.ca/web/ltc';
-import { speaker } from '../../LTC.WBSps.ca/web/ltc-speaker';
+import { ltc } from '../../SUB MODULE - LTC.WBSps.ca/web/ltc';
+import { speaker } from '../../SUB MODULE - LTC.WBSps.ca/web/ltc-speaker';
 import { FrameFace } from './frame';
 import { CompareFace } from './compare';
 

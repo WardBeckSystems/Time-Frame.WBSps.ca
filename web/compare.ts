@@ -22,7 +22,7 @@
 
 import { tapBase } from '../../src/core/tap-base';
 import { onShown, isShown, ShownTimer } from '../../src/modules/visible-loop';
-import { speaker } from '../../LTC.WBSps.ca/web/ltc-speaker';
+import { speaker } from '../../SUB MODULE - LTC.WBSps.ca/web/ltc-speaker';
 import { FixTimer, WebClock, signedMilliseconds, RUN_TO_LOCK, type FixState } from './fixclock';
 import { two, lampCell, dotLine, themeInk, Screens } from './look';
 import { SPEAKER_BASE } from './frame';

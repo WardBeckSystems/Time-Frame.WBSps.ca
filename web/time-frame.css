@@ -1,5 +1,5 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
-/* TIME FRAME (Time-Frame.WBSps.ca/web): the M752F TIME CODE FRAME (10 modules, 1750 × 574.2 px at zoom 1) and the
+/* TIME FRAME (SUB MODULE - Time-Frame.WBSps.ca/web): the M752F TIME CODE FRAME (10 modules, 1750 × 574.2 px at zoom 1) and the
    M752N GNSS / NTP COMPARE (5 modules). Every colour is a theme token with a Ward-Beck default:
      the plate and inks      --wbs-plate, --wbs-ink, --wbs-legend (each theme's)
      --tf-accent             the theme's colour: the band over the panel and each card, the OK key

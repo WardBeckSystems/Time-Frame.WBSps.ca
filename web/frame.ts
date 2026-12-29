@@ -24,9 +24,9 @@
  *                 rate and reference are the same generator.
  */
 
-import { ltc, label, RATES, REFERENCES, compareText, readerOf, type Rate, type Reference } from '../../LTC.WBSps.ca/web/ltc';
-import { pick } from '../../LTC.WBSps.ca/web/TCR';
-import { speaker } from '../../LTC.WBSps.ca/web/ltc-speaker';
+import { ltc, label, RATES, REFERENCES, compareText, readerOf, type Rate, type Reference } from '../../SUB MODULE - LTC.WBSps.ca/web/ltc';
+import { pick } from '../../SUB MODULE - LTC.WBSps.ca/web/TCR';
+import { speaker } from '../../SUB MODULE - LTC.WBSps.ca/web/ltc-speaker';
 import { tapBase } from '../../src/core/tap-base';
 import type { ApiTarget } from '../../src/app/api-hover';
 import { two, lampHtml, lampCell, dotLine, themeInk, Screens } from './look';
