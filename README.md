@@ -166,22 +166,7 @@ GNSS (Global Navigation Satellite System) is the common name for GPS and similar
 <!-- made:use -->
 Open the XTM at [#timeframe](https://xtm.wbsps.ca/#timeframe).
 
-**M752F Time Code Frame**
-
-1. WATCH REF TIME light: locked to time server.
-2. PUSH ◀ ▶ to pick a TCG.
-3. PUSH ▲ ▼ for its rate, OK for RUN.
-4. PICK LTC A and LTC B on WATCH.
-5. PUSH SPK twice: turn the speaker down first.
-6. WATCH B − A: the two timecodes compared.
-
-**M752N GNSS / NTP Compare**
-
-1. PUSH RECEIVE and allow the location.
-2. WATCH SAT TIME light: five fixes agree.
-3. PUSH DELAY, DIGIT, UP: the delivery delay.
-4. PUSH PAGE for the rest of COMPARE.
-5. WATCH GNSS − NTP on COMPARE.
+The steps of each job are in the [Manual](#manual).
 <!-- /made:use -->
 
 ## Ins and outs
